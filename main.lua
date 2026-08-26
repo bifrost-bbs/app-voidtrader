@@ -502,7 +502,7 @@ function app.on_start(session)
         local act = sub.submit
 
         if act == "resume" then
-            app.view_sector(session, player, "Command bridge online. All systems nominal.")
+            app.view_sector(session, get_player(session), "Command bridge online. All systems nominal.")
         elseif act == "new_game" then
             save_player(session, player)
             local new_p = init_player(session)
@@ -2726,6 +2726,12 @@ function app.view_leaderboard(session, player, from_entry)
             app.view_sector(session, player, "")
         end
     end)
+end
+
+
+function app.on_resume(session)
+    local player = get_player(session)
+    app.view_sector(session, player, "Command bridge online. All systems nominal.")
 end
 
 return app
