@@ -1,2 +1,17 @@
+# Bifrost local development cache & runtime data
+.client_cache/
+.bifrost-runner/
+.dev.db
+*.db
+*.db-journal
 *.log
+
+# Build artifacts
+bin/
+target/
+
+# OS & Editor files
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
